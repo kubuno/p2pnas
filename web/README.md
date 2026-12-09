@@ -1,10 +1,15 @@
-# p2pnas - frontend
+# Kubuno p2pnas - web
 
-L'interface « My Cloud » (React, `@kubuno/sdk` / `@kubuno/ui`, réutilisant les
-composants `@kubuno/drive`) est implémentée en **phase 2**.
+The web frontend of the p2pnas module (React, `@kubuno/sdk` and `@ui`), loaded at runtime by the Kubuno host, which calls the `register()` function exported by `src/entry.ts`.
 
-Pour l'instant le module expose uniquement son API :
-- `GET /api/v1/p2pnas/status` - état du nœud (capacité, pairs)
-- `GET /api/v1/p2pnas/quota/me` - quota « My Cloud » de l'utilisateur
-- `GET|POST /api/v1/p2pnas/admin/quotas` - allocation des quotas (admin)
-- `GET /api/v1/p2pnas/admin/peers` - pairs de confiance (admin)
+It provides:
+
+- the **My Cloud** mount for Drive (`src/myCloudSource.ts`), which exposes the user's peer-to-peer storage as a Drive source;
+- the **administration panel** (`src/admin/`) for the module's administrators.
+
+```bash
+npm ci
+npm run build    # -> dist/{entry.js, entry.css}
+```
+
+The project is also listed in `Kubuno.P2pnas.slnx` (`Kubuno.P2pnas.Web.esproj`) for Visual Studio.

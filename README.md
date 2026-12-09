@@ -91,6 +91,8 @@ bash build_kbpkg.sh                           # → dist/p2pnas-<version>-<os>-<
 
 Copy `server/config.toml.example` → `server/config.toml`, or use environment variables. See `module.toml` for the manifest (id, port `3123`, admin pages, settings).
 
+**Visual Studio.** Open `Kubuno.P2pnas.slnx` in Visual Studio Community: it lists the Rust server (`server/Kubuno.P2pnas.Server.rsproj`, built through the Kubuno Rust SDK) and the web frontend (`web/Kubuno.P2pnas.Web.esproj`), the server building after the web bundle. The Kubuno Visual Studio extension (repository `vskubuno`) provides the Rust project support. The command-line workflow above works unchanged.
+
 ## Tech stack
 
 Rust 2021 · Axum · Tokio · aws-lc-rs (AES-256-GCM) · Reed-Solomon SIMD · SQLCipher · SQLx (PostgreSQL · MySQL/MariaDB · SQLite) - React 19 · TypeScript · Vite.
