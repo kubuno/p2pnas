@@ -1,4 +1,4 @@
-<Project Sdk="Kubuno.Rust.Sdk/1.1.1">
+<Project Sdk="Kubuno.Rust.Sdk/1.1.2">
   <!-- The Kubuno web tooling (docs/WEB.md): F5 starts a dev core with this module deployed into it, behind the development database guard. -->
   <Sdk Name="Kubuno.Web.Sdk" Version="1.0.2" />
 

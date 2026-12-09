@@ -11,6 +11,7 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ### Changed
 
+- Rust projects now build with `Kubuno.Rust.Sdk` 1.1.2, which fixes the workspace build arguments being passed to cargo as a single argument.
 - **The repository is organised by platform.** The server (its sources, migrations, tests and configuration
   example) moves to `server/` and the web frontend to `web/`, with their history, and `mobile/` is reserved
   for the mobile apps. The whole Cargo workspace (`crates/core`, `store`, `p2p`, `server`) moves to `server/`.
