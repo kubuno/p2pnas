@@ -31,6 +31,7 @@ pub async fn status(State(st): State<AppState>) -> Result<Json<Value>> {
             "available_bytes":   (contributed - used).max(0),
         },
         "peers": peers,
+        "demo":  st.settings.demo_mode,
         "erasure": { "data_shards": erasure::DATA_SHARDS, "parity_shards": erasure::PARITY_SHARDS },
     })))
 }

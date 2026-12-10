@@ -15,6 +15,8 @@ export interface NodeStatus {
   peers: number
   erasure: { data_shards: number; parity_shards: number }
   version: string
+  /** True on a public demo: no contact with other machines. */
+  demo?: boolean
 }
 
 export interface MyQuota {

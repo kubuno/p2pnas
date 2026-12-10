@@ -22,6 +22,7 @@ pub fn least(backend: kubuno_db::dialect::Backend) -> &'static str {
 }
 
 pub mod config;
+pub mod demo;
 pub mod discovery;
 pub mod errors;
 pub mod events;

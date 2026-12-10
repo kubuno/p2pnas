@@ -21,6 +21,7 @@ import {
   QuotaEditor, Feedback, toBytes, toGib, errMsg, isLive, eventLabel,
   type PeerMarker,
 } from './parts'
+import { DemoNotice, useP2pnasDemo } from '../demo'
 
 // ── overview: node storage stats (block 1, stats) ─────────────────────────────
 
@@ -234,6 +235,7 @@ function UserQuotas() {
 // ── peers: trusted peers table (block 5) ──────────────────────────────────────
 
 function TrustedPeers() {
+  const demo = useP2pnasDemo()
   const [peers, setPeers] = useState<PeerRow[]>([])
   const [newPeer, setNewPeer] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
@@ -267,6 +269,11 @@ function TrustedPeers() {
           ({peers.filter(isLive).length} en ligne / {peers.length})
         </span>
       </div>
+      {demo && (
+        <DemoNotice>
+          Demo: peers cannot be added. This node stays on its own and never contacts another machine.
+        </DemoNotice>
+      )}
       <Feedback msg={msg} err={err} />
       {peers.length === 0 ? (
         <p className="text-sm text-text-tertiary mb-3">
@@ -309,7 +316,7 @@ function TrustedPeers() {
           </tbody>
         </table>
       )}
-      <div className="flex items-end gap-2 pt-1">
+      {!demo && <div className="flex items-end gap-2 pt-1">
         <label className="text-sm flex-1">
           <div className="text-text-secondary mb-1">Adresse du pair (ip:port)</div>
           <input value={newPeer} onChange={e => setNewPeer(e.target.value)} placeholder="203.0.113.5:7474"
@@ -322,7 +329,7 @@ function TrustedPeers() {
         >
           <Plus className="w-4 h-4" /> Ajouter
         </button>
-      </div>
+      </div>}
       {confirmState && <ConfirmDialog {...confirmState} onConfirm={handleConfirm} onCancel={handleCancel} />}
     </section>
   )
@@ -434,6 +441,7 @@ function PeerMap() {
 // ── maintenance: resilience & repair actions (block 2) ────────────────────────
 
 function RepairActions() {
+  const demo = useP2pnasDemo()
   const [status, setStatus] = useState<NodeStatus | null>(null)
   const [repair, setRepair] = useState<RepairReport | null>(null)
   const [repairing, setRepairing] = useState(false)
@@ -472,13 +480,14 @@ function RepairActions() {
         <div className="flex items-center gap-2">
           <button
             onClick={rebalance}
+            disabled={demo}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-sm hover:bg-surface-2 text-text-secondary"
           >
             <RefreshCw className="w-4 h-4" /> Rééquilibrer (en file)
           </button>
           <button
             onClick={doRepair}
-            disabled={repairing}
+            disabled={repairing || demo}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-white text-sm hover:bg-primary-hover disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${repairing ? 'animate-spin' : ''}`} />
@@ -486,6 +495,11 @@ function RepairActions() {
           </button>
         </div>
       </div>
+      {demo && (
+        <DemoNotice>
+          Demo: repair and rebalancing contact other peers and are disabled.
+        </DemoNotice>
+      )}
       <Feedback msg={msg} err={err} />
       <p className="text-sm text-text-tertiary mb-3">
         Vérifie chaque fichier et re-réplique les fragments dont l’hôte est devenu injoignable,

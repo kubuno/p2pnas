@@ -9,6 +9,10 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+### Added
+
+- **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). The node never contacts another machine: adding peers, restoring the manifest from given addresses, repair, rebalancing and the on-demand manifest backup are refused with HTTP 403 ("Disabled in the demo"), the P2P listener, mDNS and DHT discovery and the periodic repair and manifest-backup passes are not started, and the admin panel explains why those controls are disabled. `GET /status` reports `demo: true`.
+
 ### Changed
 
 - Visual Studio web projects (`.esproj`) now reference `Kubuno.Web.Sdk` 1.0.2, the version shipped with the Kubuno Visual Studio extension, which removes the MSB4240 conflicting-version warning when building a solution.

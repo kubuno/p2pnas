@@ -15,6 +15,10 @@ pub struct Settings {
     pub p2p:       P2pSettings,
     pub discovery: DiscoverySettings,
     pub logging:   LoggingSettings,
+    /// Demo mode (env `KUBUNO_DEMO_MODE`, set by the core on a public demo):
+    /// this node never contacts another machine.
+    #[serde(default)]
+    pub demo_mode: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -122,6 +126,17 @@ impl Settings {
         if let Ok(v) = std::env::var("KUBUNO_DB_NAME")         { builder = builder.set_override("database.database", v)?; }
         if let Ok(v) = std::env::var("KUBUNO_DB_ENGINE")       { builder = builder.set_override("database.engine",   v)?; }
         if let Ok(v) = std::env::var("KUBUNO_DB_PATH")         { builder = builder.set_override("database.path",     v)?; }
+
+        // Demo switch handed down by the core (1 / true / yes / on).
+        if let Ok(v) = std::env::var("KUBUNO_DEMO_MODE") {
+            let on = crate::demo::parse_flag(&v);
+            builder = builder.set_override("demo_mode", on)?;
+            if on {
+                // No LAN or wide-area discovery in the demo.
+                builder = builder.set_override("discovery.mdns", false)?;
+                builder = builder.set_override("discovery.dht", false)?;
+            }
+        }
 
         builder.build()?.try_deserialize()
     }

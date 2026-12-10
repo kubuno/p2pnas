@@ -307,7 +307,13 @@ async fn main() -> Result<()> {
     // sockets are allowed; this peer hosts/serves shards for the network.
     {
         let p2p_addr = format!("{}:{}", settings.p2p.host, settings.p2p.port);
-        match tokio::net::TcpListener::bind(&p2p_addr).await {
+        // Demo: no listener, nobody can connect to this node.
+        let bind_result = if settings.demo_mode {
+            Err(std::io::Error::other("demo mode"))
+        } else {
+            tokio::net::TcpListener::bind(&p2p_addr).await
+        };
+        match bind_result {
             Ok(p2p_listener) => {
                 tracing::info!("Listener P2P p2pnas sur {p2p_addr}");
                 let handler = std::sync::Arc::new(kubuno_p2pnas::p2p::P2pShardHandler {
@@ -321,6 +327,7 @@ async fn main() -> Result<()> {
                 });
                 tokio::spawn(p2pnas_p2p::serve(p2p_listener, handler));
             }
+            Err(_) if settings.demo_mode => tracing::info!("Demo mode: P2P listener not started"),
             Err(e) => tracing::error!(error = %e, addr = %p2p_addr, "bind P2P échoué - pair en mode dégradé"),
         }
     }
@@ -367,6 +374,8 @@ async fn main() -> Result<()> {
         tokio::spawn(async move {
             loop {
                 tokio::time::sleep(Duration::from_secs(st.instance().repair_interval_secs)).await;
+                // Repair contacts peers: skipped in the demo.
+                if st.settings.demo_mode { continue; }
                 kubuno_p2pnas::jobs::enqueue(&st.db, "repair", serde_json::json!({})).await;
             }
         });
@@ -412,7 +421,10 @@ async fn main() -> Result<()> {
             // Let the node probe its peers before the first snapshot.
             tokio::time::sleep(Duration::from_secs(300)).await;
             loop {
-                kubuno_p2pnas::jobs::enqueue(&st.db, "manifest_backup", serde_json::json!({})).await;
+                // The backup pushes shards to peers: skipped in the demo.
+                if !st.settings.demo_mode {
+                    kubuno_p2pnas::jobs::enqueue(&st.db, "manifest_backup", serde_json::json!({})).await;
+                }
                 tokio::time::sleep(Duration::from_secs(DAY)).await;
             }
         });

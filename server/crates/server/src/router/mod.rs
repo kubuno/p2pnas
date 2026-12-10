@@ -81,7 +81,7 @@ pub fn build(state: AppState) -> Router {
     // Public health check.
     let system = Router::new()
         .route("/health", get(health::health))
-        .with_state(state);
+        .with_state(state.clone());
 
     // No CORS layer on purpose. This module listens on loopback and is never called
     // by a browser: the frontend talks to the core, which proxies to us server-side
@@ -96,5 +96,7 @@ pub fn build(state: AppState) -> Router {
         .merge(system)
         .merge(ipc_routes)
         .merge(authed)
+        // Demo mode: refuse everything that contacts a peer. No-op otherwise.
+        .layer(middleware::from_fn_with_state(state, crate::demo::demo_guard))
         .layer(TraceLayer::new_for_http())
 }
