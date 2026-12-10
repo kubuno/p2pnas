@@ -76,6 +76,7 @@ done
 OS="${OS:-$(uname -s | tr '[:upper:]' '[:lower:]')}"
 case "$OS" in
   linux|windows)  ;;
+  Windows_NT|windows_nt|[Mm][Ii][Nn][Gg][Ww]*|[Mm][Ss][Yy][Ss]*|[Cc][Yy][Gg][Ww][Ii][Nn]*) OS="windows" ;;   # Git Bash on Windows (the OS env var is "Windows_NT")
   darwin|macos)   OS="macos" ;;
   *) echo "Système non pris en charge : $OS" >&2; exit 1 ;;
 esac
