@@ -9,6 +9,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-10
+
 ### Added
 
 - **Demo mode** (`KUBUNO_DEMO_MODE=1`, set by the core on a public demo). The node never contacts another machine: adding peers, restoring the manifest from given addresses, repair, rebalancing and the on-demand manifest backup are refused with HTTP 403 ("Disabled in the demo"), the P2P listener, mDNS and DHT discovery and the periodic repair and manifest-backup passes are not started, and the admin panel explains why those controls are disabled. `GET /status` reports `demo: true`.
